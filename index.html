@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VERBATIM // vocabulary drill</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="top">
+      <div class="brand">
+        <span class="red">VERB</span>ATIM
+        <span class="sub">// AMERICAN VOCAB DRILL — NO MERCY</span>
+      </div>
+      <div class="hud">
+        <div class="stat score"><span>SCORE</span><b id="score">0</b></div>
+        <div class="stat warn"><span>STREAK</span><b id="streak">0</b></div>
+        <div class="stat good"><span>COMBO</span><b id="combo">x1.0</b></div>
+        <div class="stat danger">
+          <span>LIVES</span>
+          <div class="lives" id="lives"></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="timer-wrap"><div class="timer-bar" id="timer-bar"></div></div>
+
+      <div class="q-meta">
+        <span class="tag" id="q-tag">—</span>
+        <span class="tag level" id="q-level">LVL 1</span>
+        <span class="tag q-mode" id="q-mode">DRILL</span>
+      </div>
+
+      <div class="prompt" id="prompt">DEFINE THE TERM</div>
+      <div class="term" id="term">—</div>
+      <div class="context" id="context"></div>
+
+      <div class="choices" id="choices"></div>
+
+      <div class="verdict" id="verdict"></div>
+
+      <div class="flash" id="flash"></div>
+
+      <!-- ─── START SCREEN ─── -->
+      <section class="screen" id="start-screen">
+        <h1><span class="red">VERB</span>ATIM</h1>
+        <div class="tagline">DRILL · SHARPEN · DEPLOY</div>
+        <p>
+          You are not here to be entertained. You are here to take ground —
+          words you'll actually use in meetings, on calls, in print, in
+          arguments. Real American English. Real pressure.
+          Hesitate and the clock punishes you. Miss three and the run is over.
+        </p>
+
+        <div class="modes" id="modes">
+          <button class="mode-card" data-mode="DRILL">
+            <div class="name">DRILL</div>
+            <div class="desc">Multiple choice. Eight seconds per term. The clock tightens with every answer.</div>
+            <div class="rules">8s · 3 LIVES · SPEED RAMP</div>
+          </button>
+          <button class="mode-card" data-mode="CLOZE">
+            <div class="name">CLOZE</div>
+            <div class="desc">A real sentence with one word missing. Pick the word that fits the actual register.</div>
+            <div class="rules">10s · 2 LIVES · SENTENCE</div>
+          </button>
+          <button class="mode-card" data-mode="SUDDEN">
+            <div class="name">SUDDEN</div>
+            <div class="desc">One mistake ends your run. Six second clock. Built to expose weak entries fast.</div>
+            <div class="rules">6s · 1 LIFE · NO MERCY</div>
+          </button>
+        </div>
+
+        <p style="font-size: 11px; color: var(--dim); letter-spacing: 2px;">
+          KEYS &nbsp; <kbd style="border:1px solid #2a2a2a;padding:1px 6px;">1</kbd>
+          <kbd style="border:1px solid #2a2a2a;padding:1px 6px;">2</kbd>
+          <kbd style="border:1px solid #2a2a2a;padding:1px 6px;">3</kbd>
+          <kbd style="border:1px solid #2a2a2a;padding:1px 6px;">4</kbd>
+          to answer · <kbd style="border:1px solid #2a2a2a;padding:1px 6px;">ENTER</kbd> to retry
+        </p>
+      </section>
+
+      <!-- ─── DEAD SCREEN ─── -->
+      <section class="screen hidden" id="dead-screen">
+        <h1><span class="red">RUN</span> OVER</h1>
+        <div class="tagline">DEBRIEF</div>
+
+        <div class="stats-grid">
+          <div class="cell score">
+            <div class="lbl">FINAL SCORE</div>
+            <div class="val" id="final-score">0</div>
+          </div>
+          <div class="cell acc">
+            <div class="lbl">ACCURACY</div>
+            <div class="val" id="final-acc">0%</div>
+          </div>
+          <div class="cell streak">
+            <div class="lbl">BEST STREAK</div>
+            <div class="val" id="final-streak">0</div>
+          </div>
+          <div class="cell">
+            <div class="lbl">RANK</div>
+            <div class="val" id="final-rank" style="font-size:18px;letter-spacing:3px;">RECRUIT</div>
+          </div>
+        </div>
+
+        <div class="missed-list" id="missed-list"></div>
+
+        <div>
+          <button class="primary" id="retry">REDEPLOY</button>
+          <button class="ghost" id="to-menu">CHANGE MODE</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bot">
+      <div class="rank" id="rank">RANK <b>RECRUIT</b></div>
+      <div class="tip">USE <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> TO ANSWER</div>
+    </footer>
+
+  </div>
+
+  <script src="vocab.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
